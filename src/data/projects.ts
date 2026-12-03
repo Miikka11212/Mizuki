@@ -7,6 +7,24 @@ import type { ProjectItem } from "@/types/projectsConfig";
 export const projectsData: ProjectItem[] = [
 	{
 		key: "signlab",
+		additionalImages: [
+			{
+				src: "/images/projects/examples.webp",
+				alt: "Traffic signs from the experiment with blur, darkness, and noise applied.",
+				caption:
+					"Examples from the test set show how a distortion can obscure a sign.",
+				width: 1280,
+				height: 609,
+			},
+			{
+				src: "/images/projects/robustness.webp",
+				alt: "Three plots comparing the classifiers as blur, darkness, and noise increase.",
+				caption:
+					"Each curve tracks a classifier across three levels of image degradation.",
+				width: 1280,
+				height: 410,
+			},
+		],
 		coverCaption:
 			"The demo shows the original traffic sign beside the degraded image and compares predictions from all three models.",
 		sections: [
@@ -58,6 +76,23 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "macbook-duo",
+		additionalImages: [
+			{
+				src: "/images/projects/angle-0.webp",
+				alt: "Desktop preview at a simulated lid angle of zero degrees.",
+				caption: "0° · The desktop starts small and blurred.",
+				width: 1280,
+				height: 800,
+			},
+			{
+				src: "/images/projects/angle-120.webp",
+				alt: "A sharp desktop at the end of the simulated opening motion.",
+				caption:
+					"120° · The desktop reaches the clear endpoint of this render.",
+				width: 1280,
+				height: 800,
+			},
+		],
 		coverCaption:
 			"At a simulated lid angle of 60°, the desktop opens up in perspective with blur along its edges.",
 		cover: "/images/projects/angle-60.webp",
@@ -154,6 +189,16 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "coe528_bookstore",
+		additionalImages: [
+			{
+				src: "/images/projects/receipt.webp",
+				alt: "Purchase receipt showing the book, final cost, and remaining points.",
+				caption:
+					"The receipt shows the price paid after redeeming points and the customer’s new balance.",
+				width: 800,
+				height: 400,
+			},
+		],
 		coverCaption:
 			"The customer view shows each book’s price and the option to spend loyalty points.",
 		cover: "/images/projects/bookstore.webp",

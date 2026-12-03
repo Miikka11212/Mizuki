@@ -22,6 +22,13 @@ export interface ProjectItem {
 	title: string;
 	summary: string;
 	coverCaption?: string;
+	additionalImages?: {
+		src: string;
+		alt: string;
+		caption: string;
+		width: number;
+		height: number;
+	}[];
 	sections?: { heading: string; body: string }[];
 	category: ProjectCategory["key"];
 	phase: ProjectPhase;

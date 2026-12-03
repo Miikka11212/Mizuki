@@ -29,6 +29,14 @@ const { project } = Astro.props;
             {project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}
         </figure>}
         {project.sections?.map(section => <section><h2>{section.heading}</h2><p>{section.body}</p></section>)}
+        {project.additionalImages && <div class="additional-images">
+            {project.additionalImages.map(image => <figure>
+                <a href={url(image.src)} target="_blank" rel="noopener" data-no-swup>
+                    <img src={url(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+                </a>
+                <figcaption>{image.caption}</figcaption>
+            </figure>)}
+        </div>}
         <footer>
             {project.repository && <a href={project.repository}>{i18n(I18nKey.projectSource)} · GitHub</a>}
             {project.website && <a href={project.website}>{i18n(I18nKey.projectVisit)}</a>}
@@ -51,4 +59,6 @@ figure { margin: 1.5rem 0; min-width: 0; }
 figure a { display: block; border-radius: var(--shape-corner-m); }
 figure img { width: auto; height: auto; max-height: 30rem; margin: 0 auto; }
 figcaption { margin-top: .55rem; font: var(--m3e-type-body-small); color: var(--on-surface-variant); }
+.additional-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.additional-images figure { margin: 0; }
 </style>

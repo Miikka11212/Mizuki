@@ -39,6 +39,9 @@ export interface ProjectItem {
 	cover?: string;
 	/** 封面承载额外信息时提供；纯装饰封面留空。 */
 	coverAlt?: string;
+	/** 封面原始宽高（像素）；项目详情页用它预留图片空间，避免加载时布局跳动。 */
+	coverWidth?: number;
+	coverHeight?: number;
 	/** 代表项目标记，供页面做重点项目识别。 */
 	featured?: boolean;
 	website?: string;

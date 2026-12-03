@@ -19,8 +19,8 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import Icon from "@iconify/svelte";
-import { url } from "@utils/url-utils";
 import { reveal } from "@utils/motion";
+import { url } from "@utils/url-utils";
 import type { ProjectItem, ProjectPhase } from "@/types/projectsConfig";
 
 let { project, delay = 0 }: { project: ProjectItem; delay?: number } = $props();
@@ -117,8 +117,12 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 		{/if}
 
 		<div class="project-card__actions">
-			<a class="detail-link" href={url(`/projects/${encodeURIComponent(project.key)}/`)} aria-label={i18n(I18nKey.projectVisit) + " · " + project.title}>
-				{i18n(I18nKey.projectVisit)} <span aria-hidden="true">→</span>
+			<a
+				class="detail-link"
+				href={url(`/projects/${encodeURIComponent(project.key)}/`)}
+				aria-label={`${i18n(I18nKey.projectDetails)} · ${project.title}`}
+			>
+				{i18n(I18nKey.projectDetails)} <span aria-hidden="true">→</span>
 			</a>
 		</div>
 	</div>

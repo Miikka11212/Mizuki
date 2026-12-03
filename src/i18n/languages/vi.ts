@@ -366,4 +366,5 @@ export const vi: Translation = {
 	[Key.resetToDefault]: "Đặt lại mặc định",
 	[Key.goToAboutPage]: "Đi đến trang giới thiệu",
 	[Key.live2dMascot]: "Linh vật trang web",
+	[Key.projectDetails]: "Xem chi tiết",
 };

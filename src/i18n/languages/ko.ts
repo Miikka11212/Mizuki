@@ -363,4 +363,5 @@ export const ko: Translation = {
 	[Key.resetToDefault]: "기본값으로 재설정",
 	[Key.goToAboutPage]: "소개 페이지로 이동",
 	[Key.live2dMascot]: "사이트 마스코트",
+	[Key.projectDetails]: "자세히 보기",
 };

@@ -369,4 +369,5 @@ export const id: Translation = {
 	[Key.resetToDefault]: "Atur ulang ke bawaan",
 	[Key.goToAboutPage]: "Buka halaman Tentang",
 	[Key.live2dMascot]: "Maskot situs",
+	[Key.projectDetails]: "Lihat detail",
 };

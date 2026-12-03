@@ -45,6 +45,8 @@ export const projectsData: ProjectItem[] = [
 		technologies: ["Python", "PyTorch", "scikit-learn", "Computer Vision"],
 		featured: true,
 		cover: "/images/projects/signlab.png",
+		coverWidth: 1440,
+		coverHeight: 1556,
 		coverAlt:
 			"SignLab comparing three traffic-sign classifiers under Gaussian noise.",
 		repository: "https://github.com/Miikka11212/CPS843Projcet",
@@ -54,6 +56,8 @@ export const projectsData: ProjectItem[] = [
 		coverCaption:
 			"The first 20 ns of the GHDL control test. After reset, each rising clock edge advances the state.",
 		cover: "/images/projects/control-trace.webp",
+		coverWidth: 1260,
+		coverHeight: 504,
 		coverAlt:
 			"Clock and state signals stepping through the nine controller states.",
 		sections: [
@@ -96,6 +100,8 @@ export const projectsData: ProjectItem[] = [
 		coverCaption:
 			"At a simulated lid angle of 60°, the desktop opens up in perspective with blur along its edges.",
 		cover: "/images/projects/angle-60.webp",
+		coverWidth: 1280,
+		coverHeight: 800,
 		coverAlt: "Desktop preview at 60 degrees with perspective applied.",
 		sections: [
 			{
@@ -169,6 +175,8 @@ export const projectsData: ProjectItem[] = [
 		coverCaption:
 			"This JPEG went from 17.23 MB to 1.10 MB, a 93.6% reduction. Its dimensions changed from 7,728 × 5,152 to 6,955 × 4,636 pixels.",
 		cover: "/images/projects/figurine-compressed.webp",
+		coverWidth: 1200,
+		coverHeight: 800,
 		coverAlt: "A red-haired figurine framed by pink blossoms.",
 		sections: [
 			{
@@ -202,6 +210,8 @@ export const projectsData: ProjectItem[] = [
 		coverCaption:
 			"The customer view shows each book’s price and the option to spend loyalty points.",
 		cover: "/images/projects/bookstore.webp",
+		coverWidth: 1200,
+		coverHeight: 800,
 		coverAlt:
 			"Customer shop with a points balance, three books, and purchase options.",
 		sections: [

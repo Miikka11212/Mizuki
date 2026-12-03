@@ -1,64 +1,178 @@
 ---
-import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { projectsConfig } from "@/config/projectsConfig";
-import { resolveProjectsData } from "@/utils/feature-data";
-import { url } from "@utils/url-utils";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { url } from "@utils/url-utils";
+import { projectsConfig } from "@/config/projectsConfig";
+import { resolveProjectsData } from "@/utils/feature-data";
 
 export function getStaticPaths() {
-    return projectsConfig.enable ? resolveProjectsData(projectsConfig).map(project => ({
-        params: { key: project.key }, props: { project },
-    })) : [];
+	if (!projectsConfig.enable) return [];
+	return resolveProjectsData(projectsConfig).map((project) => ({
+		params: { key: project.key },
+		props: { project },
+	}));
 }
 
 const { project } = Astro.props;
 ---
+
 <MainGridLayout title={project.title} description={project.summary} page="projects">
-    <article class="project-detail">
-        <a class="back" href={url("/projects/")}><span aria-hidden="true">←</span> {i18n(I18nKey.projects)}</a>
-        <h1>{project.title}</h1>
-        <p class="lead">{project.summary}</p>
-        <ul aria-label={i18n(I18nKey.projectTechnologies)}>
-            {project.technologies.map(tech => <li>{tech}</li>)}
-        </ul>
-        {project.cover && <figure>
-            <a href={project.cover} target="_blank" rel="noopener" data-no-swup>
-                <img src={project.cover} alt={project.coverAlt || project.title} decoding="async" />
-            </a>
-            {project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}
-        </figure>}
-        {project.sections?.map(section => <section><h2>{section.heading}</h2><p>{section.body}</p></section>)}
-        {project.additionalImages && <div class="additional-images">
-            {project.additionalImages.map(image => <figure>
-                <a href={url(image.src)} target="_blank" rel="noopener" data-no-swup>
-                    <img src={url(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
-                </a>
-                <figcaption>{image.caption}</figcaption>
-            </figure>)}
-        </div>}
-        <footer>
-            {project.repository && <a href={project.repository}>{i18n(I18nKey.projectSource)} · GitHub</a>}
-            {project.website && <a href={project.website}>{i18n(I18nKey.projectVisit)}</a>}
-        </footer>
-    </article>
+	<article class="project-detail">
+		<a class="back" href={url("/projects/")}>
+			<span aria-hidden="true">←</span>
+			{i18n(I18nKey.projects)}
+		</a>
+		<h1>{project.title}</h1>
+		<p class="lead">{project.summary}</p>
+		<ul aria-label={i18n(I18nKey.projectTechnologies)}>
+			{project.technologies.map((tech) => <li>{tech}</li>)}
+		</ul>
+		{project.cover && (
+			<figure>
+				<a href={project.cover} target="_blank" rel="noopener" data-no-swup>
+					<img
+						src={project.cover}
+						alt={project.coverAlt || project.title}
+						width={project.coverWidth}
+						height={project.coverHeight}
+						decoding="async"
+					/>
+				</a>
+				{project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}
+			</figure>
+		)}
+		{project.sections?.map((section) => (
+			<section>
+				<h2>{section.heading}</h2>
+				<p>{section.body}</p>
+			</section>
+		))}
+		{project.additionalImages && (
+			<div class="additional-images">
+				{project.additionalImages.map((image) => (
+					<figure>
+						<a href={url(image.src)} target="_blank" rel="noopener" data-no-swup>
+							<img
+								src={url(image.src)}
+								alt={image.alt}
+								width={image.width}
+								height={image.height}
+								loading="lazy"
+								decoding="async"
+							/>
+						</a>
+						<figcaption>{image.caption}</figcaption>
+					</figure>
+				))}
+			</div>
+		)}
+		{(project.repository || project.website) && (
+			<footer>
+				{project.repository && (
+					<a href={project.repository}>{i18n(I18nKey.projectSource)} · GitHub</a>
+				)}
+				{project.website && <a href={project.website}>{i18n(I18nKey.projectVisit)}</a>}
+			</footer>
+		)}
+	</article>
 </MainGridLayout>
+
 <style>
-.project-detail { padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--shape-corner-l); background: var(--card-bg); color: var(--on-surface); }
-h1 { margin: 1.25rem 0 .65rem; font: var(--m3e-type-headline-large); }
-h2 { margin: 1.75rem 0 .5rem; font: var(--m3e-type-title-large); }
-p { max-width: 68ch; color: var(--on-surface-variant); line-height: 1.7; }
-.lead { font-size: 1.1rem; }
-ul, footer { display: flex; flex-wrap: wrap; gap: .5rem; }
-ul { margin: 1rem 0; list-style: none; padding: 0; }
-li { padding: .2rem .65rem; border-radius: var(--shape-corner-full); background: var(--surface-container-high); font: var(--m3e-type-label-medium); }
-img { display: block; width: auto; max-width: 100%; max-height: 32rem; border-radius: var(--shape-corner-m); margin: 1.5rem auto; }
-footer { margin-top: 2rem; border-top: 1px solid var(--outline-variant); padding-top: 1rem; }
-a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
-figure { margin: 1.5rem 0; min-width: 0; }
-figure a { display: block; border-radius: var(--shape-corner-m); }
-figure img { width: auto; height: auto; max-height: 30rem; margin: 0 auto; }
-figcaption { margin-top: .55rem; font: var(--m3e-type-body-small); color: var(--on-surface-variant); }
-.additional-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-.additional-images figure { margin: 0; }
+	.project-detail {
+		padding: clamp(1.25rem, 4vw, 3rem);
+		border-radius: var(--shape-corner-l);
+		background: var(--card-bg);
+		color: var(--on-surface);
+	}
+
+	h1 {
+		margin: 1.25rem 0 0.65rem;
+		font: var(--m3e-type-headline-large);
+	}
+
+	h2 {
+		margin: 1.75rem 0 0.5rem;
+		font: var(--m3e-type-title-large);
+	}
+
+	p {
+		max-width: 68ch;
+		color: var(--on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.lead {
+		font-size: 1.1rem;
+	}
+
+	ul,
+	footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	ul {
+		margin: 1rem 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		padding: 0.2rem 0.65rem;
+		border-radius: var(--shape-corner-full);
+		background: var(--surface-container-high);
+		font: var(--m3e-type-label-medium);
+	}
+
+	a {
+		color: var(--primary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	figure {
+		margin: 1.5rem 0;
+		min-width: 0;
+	}
+
+	figure a {
+		display: block;
+		border-radius: var(--shape-corner-m);
+	}
+
+	/* width/height attributes reserve the aspect ratio; max-height keeps tall covers in view. */
+	img {
+		display: block;
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: 30rem;
+		margin: 0 auto;
+		border-radius: var(--shape-corner-m);
+	}
+
+	figcaption {
+		margin-top: 0.55rem;
+		font: var(--m3e-type-body-small);
+		color: var(--on-surface-variant);
+	}
+
+	.additional-images {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: 1.25rem;
+		margin-top: 1.5rem;
+	}
+
+	.additional-images figure {
+		margin: 0;
+	}
+
+	footer {
+		margin-top: 2rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--outline-variant);
+	}
 </style>

@@ -364,4 +364,5 @@ export const en: Translation = {
 	[Key.resetToDefault]: "Reset to Default",
 	[Key.goToAboutPage]: "Go to About Page",
 	[Key.live2dMascot]: "Site mascot",
+	[Key.projectDetails]: "View details",
 };

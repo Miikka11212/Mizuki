@@ -351,4 +351,5 @@ export const th: Translation = {
 	[Key.resetToDefault]: "รีเซ็ตเป็นค่าเริ่มต้น",
 	[Key.goToAboutPage]: "ไปยังหน้าเกี่ยวกับ",
 	[Key.live2dMascot]: "มาสคอตของเว็บไซต์",
+	[Key.projectDetails]: "ดูรายละเอียด",
 };

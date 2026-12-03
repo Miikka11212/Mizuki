@@ -353,6 +353,7 @@ enum I18nKey {
 	resetToDefault = "resetToDefault",
 	goToAboutPage = "goToAboutPage",
 	live2dMascot = "live2dMascot",
+	projectDetails = "projectDetails",
 }
 
 export default I18nKey;

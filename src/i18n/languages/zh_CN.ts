@@ -352,4 +352,5 @@ export const zh_CN: Translation = {
 	[Key.resetToDefault]: "恢复默认",
 	[Key.goToAboutPage]: "前往关于页",
 	[Key.live2dMascot]: "站点吉祥物",
+	[Key.projectDetails]: "查看详情",
 };

@@ -363,4 +363,5 @@ export const ja: Translation = {
 	[Key.resetToDefault]: "既定に戻す",
 	[Key.goToAboutPage]: "About ページへ",
 	[Key.live2dMascot]: "サイトマスコット",
+	[Key.projectDetails]: "詳細を見る",
 };

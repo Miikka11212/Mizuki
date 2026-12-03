@@ -359,12 +359,14 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 				// transform that appends the slash to `image.endpoint.route` runs
 				// during resolveConfig, before this hook. See the comment on
 				// IMAGE_ENDPOINT_ROUTE in src/config/integrationsConfig.ts.
+				// The configured `site` always wins; Vercel's production host is only
+				// a fallback for projects that leave it unset.
+				const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+				const site =
+					siteConfig?.site ||
+					(vercelHost ? `https://${vercelHost}` : undefined);
 				updateConfig({
-					...(process.env.VERCEL_PROJECT_PRODUCTION_URL
-						? { site: "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL }
-						: siteConfig?.site
-							? { site: siteConfig.site }
-							: {}),
+					...(site ? { site } : {}),
 					base: siteConfig?.base ?? "/",
 					trailingSlash: TRAILING_SLASH,
 					image: { endpoint: { route: IMAGE_ENDPOINT_ROUTE } },

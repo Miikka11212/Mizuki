@@ -9,12 +9,13 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  */
 export const live2dConfig: Live2DConfig = withUserConfig("live2d", {
 	enable: true,
-	model: "/pio/models/NOIR/noir.model3.json", // 相对于 /public 目录
+	// 相对于 /public 目录。Live2D 官方初音ミク样例（Piapro Character License，
+	// 页脚 src/config/FooterConfig.html 中保留 Crypton 署名）；原 NOIR 模型仍在 /pio/models/NOIR/。
+	model: "/pio/models/miku/miku.model3.json",
 	welcomeMessages: ["Welcome to Miikka's Website!"],
 	messages: [
 		"What are you doing?",
 		"Stop touching me!",
-		"HENTAI!",
 		"Don't bully me like that!",
 	],
 	size: 280,

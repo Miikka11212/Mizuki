@@ -6,9 +6,42 @@ import type { ProjectItem } from "@/types/projectsConfig";
 
 export const projectsData: ProjectItem[] = [
 	{
+		key: "signlab",
+		title: "SignLab",
+		summary:
+			"A traffic-sign recognition demo comparing HOG + SVM with clean-trained and corruption-augmented CNNs. Explore how blur, darkness, and noise affect predictions across 43 sign classes.",
+		category: "other",
+		phase: "shipped",
+		technologies: ["Python", "PyTorch", "scikit-learn", "Computer Vision"],
+		featured: true,
+		repository: "https://github.com/Miikka11212/CPS843Projcet",
+	},
+	{
+		key: "macbook-duo",
+		title: "MacBook Duo",
+		summary:
+			"A native macOS visual experiment that uses the MacBook hinge angle to control desktop blur, perspective, and colour dispersion, with live screen capture and a manual preview.",
+		category: "desktop",
+		phase: "shipped",
+		technologies: ["Swift", "MetalKit", "Core Image", "ScreenCaptureKit"],
+		featured: true,
+		repository: "https://github.com/Miikka11212/Macbook-Duo",
+	},
+	{
+		key: "old-launchpad",
+		title: "OldLaunchpad",
+		summary:
+			"A native macOS app launcher with a classic Launchpad layout, searchable app grids, drag-and-drop folders, keyboard navigation, and trackpad gestures.",
+		category: "desktop",
+		phase: "shipped",
+		technologies: ["Swift", "macOS"],
+		repository: "https://github.com/Miikka11212/Old-LaunchPad",
+	},
+	{
 		key: "translation-workflow",
 		title: "Translation Workflow",
-		summary: "Translate a scanned book into another language with a Python workflow.",
+		summary:
+			"Translate a scanned book into another language with a Python workflow.",
 		category: "other",
 		phase: "shipped",
 		technologies: ["Python"],

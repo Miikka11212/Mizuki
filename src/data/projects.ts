@@ -14,6 +14,8 @@ export const projectsData: ProjectItem[] = [
 		phase: "shipped",
 		technologies: ["Python", "PyTorch", "scikit-learn", "Computer Vision"],
 		featured: true,
+		cover: "/images/projects/signlab.png",
+		coverAlt: "SignLab comparing three traffic-sign classifiers under Gaussian noise.",
 		repository: "https://github.com/Miikka11212/CPS843Projcet",
 	},
 	{

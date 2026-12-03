@@ -15,8 +15,19 @@ export const projectsData: ProjectItem[] = [
 		technologies: ["Python", "PyTorch", "scikit-learn", "Computer Vision"],
 		featured: true,
 		cover: "/images/projects/signlab.png",
-		coverAlt: "SignLab comparing three traffic-sign classifiers under Gaussian noise.",
+		coverAlt:
+			"SignLab comparing three traffic-sign classifiers under Gaussian noise.",
 		repository: "https://github.com/Miikka11212/CPS843Projcet",
+	},
+	{
+		key: "fpga-alu",
+		title: "FPGA ALU & Control Unit",
+		summary:
+			"An 8-bit FPGA arithmetic and logic unit with clocked input registers, a nine-state controller, one-hot operation decoding, and seven-segment displays. Built in VHDL for Cyclone II, with exhaustive ALU simulation tests.",
+		category: "other",
+		phase: "shipped",
+		technologies: ["VHDL", "FPGA", "Quartus II", "GHDL"],
+		repository: "https://github.com/Miikka11212/COE328-Lab06",
 	},
 	{
 		key: "macbook-duo",

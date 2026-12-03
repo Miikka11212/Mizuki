@@ -21,6 +21,7 @@ export interface ProjectItem {
 	key: string;
 	title: string;
 	summary: string;
+	coverCaption?: string;
 	sections?: { heading: string; body: string }[];
 	category: ProjectCategory["key"];
 	phase: ProjectPhase;

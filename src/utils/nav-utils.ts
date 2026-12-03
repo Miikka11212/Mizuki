@@ -84,7 +84,8 @@ export function resolvePageKey(
 	if (pathname === "/anime") return "anime";
 	if (pathname === "/compass") return "compass";
 	if (pathname === "/skills") return "skills";
-	if (pathname === "/projects") return "projects";
+	if (pathname === "/projects" || pathname.startsWith("/projects/"))
+		return "projects";
 	if (pathname === "/devices") return "devices";
 	if (pathname === "/games") return "games";
 	if (pathname === "/timeline") return "timeline";

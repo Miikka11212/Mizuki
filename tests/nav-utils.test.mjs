@@ -40,6 +40,24 @@ test("resolvePageKey handles root deployment", () => {
 	);
 });
 
+test("project detail pages highlight Projects without matching other routes", () => {
+	assert.equal(
+		resolvePageKey(new URL("https://example.com/projects/macbook-duo/")),
+		"projects",
+	);
+	assert.equal(
+		resolvePageKey(
+			new URL("https://example.com/blog/projects/signlab/"),
+			"/blog/",
+		),
+		"projects",
+	);
+	assert.equal(
+		resolvePageKey(new URL("https://example.com/projects-archive/")),
+		"",
+	);
+});
+
 test("resolvePageKey handles subpath deployment with base override", () => {
 	const base = "/Shirone/";
 	assert.equal(

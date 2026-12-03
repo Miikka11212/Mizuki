@@ -107,7 +107,7 @@ function isActive(link: (typeof links)[number]): boolean {
 
 	function setTopAppBarNavigation(pageKey: string) {
 		document.querySelectorAll<HTMLElement>("[data-nav-key]").forEach((link) => {
-			const active = (link.dataset.navKey || "") === pageKey;
+			const active = pageKey !== "" && link.dataset.navKey === pageKey;
 			link.classList.toggle("top-app-bar__nav-link--active", active);
 			if (active) link.setAttribute("aria-current", "page");
 			else link.removeAttribute("aria-current");
@@ -148,10 +148,7 @@ function isActive(link: (typeof links)[number]): boolean {
 
 		syncTopAppBarNavigation();
 		document.querySelectorAll<HTMLElement>("[data-nav-key]").forEach((link) => {
-			link.onclick = () => {
-				setTopAppBarNavigation(link.dataset.navKey || "");
-				closeTopAppBarMenus();
-			};
+			link.onclick = closeTopAppBarMenus;
 		});
 		document.querySelectorAll<HTMLElement>("[data-nav-group]").forEach((group) => {
 			const trigger = group.querySelector<HTMLButtonElement>(":scope > button");

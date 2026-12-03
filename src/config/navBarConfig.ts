@@ -182,6 +182,7 @@ const defaultNavBarConfig: NavBarConfig = {
 				{
 					name: "Anime",
 					url: "/anime/",
+					pageKey: "anime",
 					icon: "material-symbols:movie",
 				},
 			],
@@ -194,11 +195,13 @@ const defaultNavBarConfig: NavBarConfig = {
 				{
 					name: "About",
 					url: "/about/",
+					pageKey: "about",
 					icon: "material-symbols:person",
 				},
 				{
 					name: "Friends",
 					url: "/friends/",
+					pageKey: "friends",
 					icon: "material-symbols:group",
 				},
 			],

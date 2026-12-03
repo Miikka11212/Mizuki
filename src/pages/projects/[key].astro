@@ -22,7 +22,12 @@ const { project } = Astro.props;
         <ul aria-label={i18n(I18nKey.projectTechnologies)}>
             {project.technologies.map(tech => <li>{tech}</li>)}
         </ul>
-        {project.cover && <img src={project.cover} alt={project.coverAlt ?? project.title} />}
+        {project.cover && <figure>
+            <a href={project.cover} target="_blank" rel="noopener" data-no-swup>
+                <img src={project.cover} alt={project.coverAlt || project.title} decoding="async" />
+            </a>
+            {project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}
+        </figure>}
         {project.sections?.map(section => <section><h2>{section.heading}</h2><p>{section.body}</p></section>)}
         <footer>
             {project.repository && <a href={project.repository}>{i18n(I18nKey.projectSource)} · GitHub</a>}
@@ -42,4 +47,8 @@ li { padding: .2rem .65rem; border-radius: var(--shape-corner-full); background:
 img { display: block; width: auto; max-width: 100%; max-height: 32rem; border-radius: var(--shape-corner-m); margin: 1.5rem auto; }
 footer { margin-top: 2rem; border-top: 1px solid var(--outline-variant); padding-top: 1rem; }
 a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
+figure { margin: 1.5rem 0; min-width: 0; }
+figure a { display: block; border-radius: var(--shape-corner-m); }
+figure img { width: auto; height: auto; max-height: 30rem; margin: 0 auto; }
+figcaption { margin-top: .55rem; font: var(--m3e-type-body-small); color: var(--on-surface-variant); }
 </style>

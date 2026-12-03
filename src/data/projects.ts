@@ -7,6 +7,8 @@ import type { ProjectItem } from "@/types/projectsConfig";
 export const projectsData: ProjectItem[] = [
 	{
 		key: "signlab",
+		coverCaption:
+			"The demo shows the original traffic sign beside the degraded image and compares predictions from all three models.",
 		sections: [
 			{
 				heading: "How well does a model recognize a damaged sign?",
@@ -31,6 +33,11 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "fpga-alu",
+		coverCaption:
+			"The first 20 ns of the GHDL control test. After reset, each rising clock edge advances the state.",
+		cover: "/images/projects/control-trace.webp",
+		coverAlt:
+			"Clock and state signals stepping through the nine controller states.",
 		sections: [
 			{
 				heading: "From input to display",
@@ -51,6 +58,10 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "macbook-duo",
+		coverCaption:
+			"At a simulated lid angle of 60°, the desktop opens up in perspective with blur along its edges.",
+		cover: "/images/projects/angle-60.webp",
+		coverAlt: "Desktop preview at 60 degrees with perspective applied.",
 		sections: [
 			{
 				heading: "Opening the lid",
@@ -74,6 +85,10 @@ export const projectsData: ProjectItem[] = [
 		key: "old-launchpad",
 		sections: [
 			{
+				heading: "Keyboard and trackpad",
+				body: "Command–Space opens the app grid. A four-finger pinch opens it from the desktop, and spreading four fingers dismisses it. Escape closes an open folder or returns you to the desktop.",
+			},
+			{
 				heading: "Finding an app",
 				body: "OldLaunchpad brings the paged icon grid back to macOS. Open it from the menu bar, type to find an app, or browse pages over a blurred view of the wallpaper.",
 			},
@@ -94,6 +109,10 @@ export const projectsData: ProjectItem[] = [
 		key: "translation-workflow",
 		sections: [
 			{
+				heading: "A repair at the line break",
+				body: "On a scanned page, “philosopher” can appear as “philo-” at the end of one line and “sopher” at the start of the next. Joining the word before translation keeps it intact. The page manifest makes it possible to check a doubtful correction against the scan.",
+			},
+			{
 				heading: "Cleaning a scanned book",
 				body: "Optical character recognition can turn a page number into a stray word, or break a word at the end of a line. This workflow removes running headers and page numbers, rejoins split words, and records which scans were skipped.",
 			},
@@ -112,6 +131,10 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "picture-compressor",
+		coverCaption:
+			"This JPEG went from 17.23 MB to 1.10 MB, a 93.6% reduction. Its dimensions changed from 7,728 × 5,152 to 6,955 × 4,636 pixels.",
+		cover: "/images/projects/figurine-compressed.webp",
+		coverAlt: "A red-haired figurine framed by pink blossoms.",
 		sections: [
 			{
 				heading: "Preparing a batch of photos",
@@ -131,6 +154,11 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "coe528_bookstore",
+		coverCaption:
+			"The customer view shows each book’s price and the option to spend loyalty points.",
+		cover: "/images/projects/bookstore.webp",
+		coverAlt:
+			"Customer shop with a points balance, three books, and purchase options.",
 		sections: [
 			{
 				heading: "Two sides of the bookshop",

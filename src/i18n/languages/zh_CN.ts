@@ -351,4 +351,5 @@ export const zh_CN: Translation = {
 	[Key.lightDarkMode]: "浅色/深色模式",
 	[Key.resetToDefault]: "恢复默认",
 	[Key.goToAboutPage]: "前往关于页",
+	[Key.live2dMascot]: "站点吉祥物",
 };

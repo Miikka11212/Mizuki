@@ -147,6 +147,10 @@
     "./.vscode/schemas/series.schema.json": [
       "config/series.yaml",
       "config/series.yml"
+    ],
+    "./.vscode/schemas/live2d.schema.json": [
+      "config/live2d.yaml",
+      "config/live2d.yml"
     ]
   }
 }

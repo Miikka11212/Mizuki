@@ -352,6 +352,7 @@ enum I18nKey {
 	lightDarkMode = "lightDarkMode",
 	resetToDefault = "resetToDefault",
 	goToAboutPage = "goToAboutPage",
+	live2dMascot = "live2dMascot",
 }
 
 export default I18nKey;

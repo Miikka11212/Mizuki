@@ -362,4 +362,5 @@ export const ja: Translation = {
 	[Key.lightDarkMode]: "ライト/ダークモード",
 	[Key.resetToDefault]: "既定に戻す",
 	[Key.goToAboutPage]: "About ページへ",
+	[Key.live2dMascot]: "サイトマスコット",
 };

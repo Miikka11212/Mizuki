@@ -1,7 +1,7 @@
 ---
-import Live2D from "@components/organisms/Live2D.astro";
 import { Font } from "astro:assets";
 import Snackbar from "@components/atoms/overlay/Snackbar.svelte";
+import Live2D from "@components/organisms/Live2D.astro";
 import ConfigCarrier from "@components/system/ConfigCarrier.astro";
 import UmamiRuntime from "@components/system/UmamiRuntime.astro";
 import { resolveAsset } from "@utils/asset-utils";
@@ -9,6 +9,7 @@ import { createDefaultSchemeStyle } from "@utils/theme-utils";
 import { pathsEqual, toAbsoluteUrl, url } from "@utils/url-utils";
 import {
 	expressiveCodeConfig,
+	live2dConfig,
 	profileConfig,
 	resolveDisplaySettings,
 	resolvedFontOptions,
@@ -236,7 +237,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		data-banner-has-mobile={String(hasMobileBanner)}
 	>
 		<ConfigCarrier></ConfigCarrier>
-		<Live2D />
+		{live2dConfig.enable && <Live2D />}
 		{umamiOptions && <UmamiRuntime />}
 		{textureEnabled && (
 			<div

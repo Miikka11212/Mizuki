@@ -99,6 +99,12 @@ export const CONFIG_DOMAINS = Object.freeze([
 		module: "@/types/footerConfig",
 	},
 	{
+		key: "live2d",
+		file: "live2d",
+		type: "Live2DConfig",
+		module: "@/types/live2dConfig",
+	},
+	{
 		key: "imageBloom",
 		file: "image-bloom",
 		type: "ImageBloomConfig",

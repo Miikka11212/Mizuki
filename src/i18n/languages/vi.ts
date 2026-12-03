@@ -365,4 +365,5 @@ export const vi: Translation = {
 	[Key.lightDarkMode]: "Chế độ sáng/tối",
 	[Key.resetToDefault]: "Đặt lại mặc định",
 	[Key.goToAboutPage]: "Đi đến trang giới thiệu",
+	[Key.live2dMascot]: "Linh vật trang web",
 };

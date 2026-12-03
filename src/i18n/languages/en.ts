@@ -363,4 +363,5 @@ export const en: Translation = {
 	[Key.lightDarkMode]: "Light/Dark Mode",
 	[Key.resetToDefault]: "Reset to Default",
 	[Key.goToAboutPage]: "Go to About Page",
+	[Key.live2dMascot]: "Site mascot",
 };

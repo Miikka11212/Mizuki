@@ -366,4 +366,5 @@ export const tr: Translation = {
 	[Key.lightDarkMode]: "Açık/koyu mod",
 	[Key.resetToDefault]: "Varsayılana sıfırla",
 	[Key.goToAboutPage]: "Hakkında sayfasına git",
+	[Key.live2dMascot]: "Site maskotu",
 };

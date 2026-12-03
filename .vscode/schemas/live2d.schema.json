@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "live2d configuration override",
+  "description": "Shirone live2d config schema generated from @/types/live2dConfig.Live2DConfig",
+  "type": "object",
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "description": "是否启用 Live2D 看板角色。\n关闭时（false）满足零额外负担：不输出 iframe、不打包客户端脚本、不请求模型文件。"
+    },
+    "model": {
+      "type": "string",
+      "description": "模型入口文件（*.model3.json），以 \"/\" 开头时相对于 /public 目录并自动补全 base 路径。"
+    },
+    "welcomeMessages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "角色首次出现时随机说出的欢迎语。属于站点内容，按站点语言填写。"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "点击角色时随机说出的台词。属于站点内容，按站点语言填写。"
+    },
+    "size": {
+      "type": "number",
+      "description": "角色显示宽度（像素）。"
+    },
+    "hiddenPages": {
+      "anyOf": [
+        {},
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "notFound"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "home"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "archive"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "friends"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "moments"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "anime"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "compass"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "skills"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "projects"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "devices"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "games"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "timeline"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "albums"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "about"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "categories"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "tags"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "series"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "rss"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "atom"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "post"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "description": "不显示角色的页面；取值同侧栏的 SidebarPage（读取 #swup-container 的 data-current-page）。"
+    }
+  },
+  "additionalProperties": false
+}

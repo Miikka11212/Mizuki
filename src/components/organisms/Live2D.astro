@@ -1,21 +1,29 @@
 ---
+/**
+ * Live2D 看板角色（organism）。
+ * 由 Layout 在 live2dConfig.enable 为 true 时渲染；关闭时整个组件（含客户端脚本）不进入页面。
+ * 角色运行在同源 iframe（public/pio/live2d-host.html），仅在 >1280px 的桌面宽度按需加载，
+ * 并在 Swup 导航后按 #swup-container 的 data-current-page 决定是否隐藏。
+ */
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import { url } from "@utils/url-utils";
+import { live2dConfig } from "@/config";
 
-const config = {
+const resolvePublic = (value: string) =>
+	value.startsWith("/") && !value.startsWith("//") ? url(value) : value;
+
+// Shape expected by the widget inside public/pio/live2d-host.html.
+const hostConfig = {
 	model: {
-		path: url("/pio/models/NOIR/noir.model3.json"),
+		path: resolvePublic(live2dConfig.model),
 		tips: {
-			welcomeMessage: ["Welcome to Miikka's Website!"],
-			messages: [
-				"What are you doing?",
-				"Stop touching me!",
-				"HENTAI!",
-				"Don't bully me like that!",
-			],
+			welcomeMessage: live2dConfig.welcomeMessages,
+			messages: live2dConfig.messages,
 		},
 	},
 	position: "bottom-left",
-	size: 280,
+	size: live2dConfig.size,
 	transitionDuration: 1500,
 	transitionType: "slide",
 	_hideAbout: false,
@@ -24,10 +32,12 @@ const config = {
 
 <iframe
 	id="site-live2d"
-	title="Live2D"
+	title={i18n(I18nKey.live2dMascot)}
 	data-src={url("/pio/live2d-host.html")}
 	data-home={url("/")}
-	data-config={JSON.stringify(config)}
+	data-config={JSON.stringify(hostConfig)}
+	data-hidden-pages={JSON.stringify(live2dConfig.hiddenPages ?? [])}
+	style={`--live2d-width: ${live2dConfig.size}px`}
 ></iframe>
 
 <script>
@@ -37,16 +47,18 @@ const config = {
 		const desktop = window.matchMedia("(min-width: 1281px)");
 		const origin = window.location.origin;
 		const config = JSON.parse(frame.dataset.config ?? "{}");
+		const hiddenPages: string[] = JSON.parse(frame.dataset.hiddenPages ?? "[]");
 
 		function loadFrame() {
+			if (!frame) return;
 			const page = document.querySelector<HTMLElement>("#swup-container")?.dataset.currentPage;
-			if (frame && page === "home") {
+			if (page && hiddenPages.includes(page)) {
 				frame.removeAttribute("src");
 				delete frame.dataset.loaded;
 				return;
 			}
-			const src = frame?.dataset.src;
-			if (frame && src && desktop.matches && !frame.hasAttribute("src")) {
+			const src = frame.dataset.src;
+			if (src && desktop.matches && !frame.hasAttribute("src")) {
 				frame.src = src;
 			}
 		}
@@ -57,7 +69,7 @@ const config = {
 			if (message?.type === "l2d-loaded") {
 				const height = Number(message.contentHeight);
 				if (Number.isFinite(height) && height > 0) {
-					frame.style.height = Math.min(600, height) + "px";
+					frame.style.height = `${Math.min(600, height)}px`;
 				}
 				frame.dataset.loaded = "true";
 			}
@@ -89,7 +101,7 @@ const config = {
 		position: fixed;
 		z-index: 999;
 		inset: auto auto 0 0;
-		width: 280px;
+		width: var(--live2d-width, 280px);
 		height: 600px;
 		max-height: 100vh;
 		border: 0;

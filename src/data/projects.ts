@@ -7,6 +7,16 @@ import type { ProjectItem } from "@/types/projectsConfig";
 export const projectsData: ProjectItem[] = [
 	{
 		key: "signlab",
+		sections: [
+			{
+				heading: "How well does a model recognize a damaged sign?",
+				body: "Start with a cropped traffic sign and turn up the blur, darkness, or noise. SignLab shows the original and altered images alongside the top predictions from three classifiers, so you can see when they begin to disagree.",
+			},
+			{
+				heading: "What the experiment found",
+				body: "On the 12,630-image test set, the CNN trained on clean images scored 98.38% on clean signs. Across nine degraded conditions its average fell to 88.18%. Training with simulated damage raised that average to 94.47%, with a small drop in clean accuracy to 97.33%.",
+			},
+		],
 		title: "SignLab",
 		summary:
 			"A traffic-sign recognition demo comparing HOG + SVM with clean-trained and corruption-augmented CNNs. Explore how blur, darkness, and noise affect predictions across 43 sign classes.",
@@ -21,6 +31,16 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "fpga-alu",
+		sections: [
+			{
+				heading: "From input to display",
+				body: "Two registers capture eight-bit inputs on a clock edge. A nine-state controller feeds a decoder that selects one operation at a time. The extended ALU splits the result into two four-bit values for the seven-segment displays.",
+			},
+			{
+				heading: "Checking the circuit",
+				body: "The GHDL tests exercise every pair of eight-bit inputs across eight operations for both ALUs. Separate checks cover the controller sequence and the minus sign changing while the displayed digit stays the same. Physical board operation is still unverified.",
+			},
+		],
 		title: "FPGA ALU & Control Unit",
 		summary:
 			"An 8-bit FPGA arithmetic and logic unit with clocked input registers, a nine-state controller, one-hot operation decoding, and seven-segment displays. Built in VHDL for Cyclone II, with exhaustive ALU simulation tests.",
@@ -31,6 +51,16 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "macbook-duo",
+		sections: [
+			{
+				heading: "Opening the lid",
+				body: "As the MacBook opens, a blurred and tilted view of the desktop gradually comes into focus. The endpoint is adjustable so the effect finishes at your usual working angle.",
+			},
+			{
+				heading: "From hinge angle to pixels",
+				body: "On compatible hardware the app reads the hinge sensor and uses MetalKit and Core Image to render the transition. ScreenCaptureKit supplies the live desktop. A manual slider lets you explore the same effect on a screenshot.",
+			},
+		],
 		title: "MacBook Duo",
 		summary:
 			"A native macOS visual experiment that uses the MacBook hinge angle to control desktop blur, perspective, and colour dispersion, with live screen capture and a manual preview.",
@@ -42,6 +72,16 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "old-launchpad",
+		sections: [
+			{
+				heading: "Finding an app",
+				body: "OldLaunchpad brings the paged icon grid back to macOS. Open it from the menu bar, type to find an app, or browse pages over a blurred view of the wallpaper.",
+			},
+			{
+				heading: "Organizing the grid",
+				body: "Drag an icon between two apps to reorder it, or hold it over another icon to create a folder. Folders open into a compact grid with their own pages. Keyboard shortcuts and supported trackpad gestures let you open and dismiss the launcher.",
+			},
+		],
 		title: "OldLaunchpad",
 		summary:
 			"A native macOS app launcher with a classic Launchpad layout, searchable app grids, drag-and-drop folders, keyboard navigation, and trackpad gestures.",
@@ -52,6 +92,16 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "translation-workflow",
+		sections: [
+			{
+				heading: "Cleaning a scanned book",
+				body: "Optical character recognition can turn a page number into a stray word, or break a word at the end of a line. This workflow removes running headers and page numbers, rejoins split words, and records which scans were skipped.",
+			},
+			{
+				heading: "Keeping the source traceable",
+				body: "The cleanup produced 240 English text pages and a manifest linking each one to its scan. After manual corrections, the text was joined across page breaks for translation so a sentence could be read in context.",
+			},
+		],
 		title: "Translation Workflow",
 		summary:
 			"Translate a scanned book into another language with a Python workflow.",
@@ -62,6 +112,16 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "picture-compressor",
+		sections: [
+			{
+				heading: "Preparing a batch of photos",
+				body: "This Python utility takes a folder of JPEG or PNG images and writes smaller copies to a separate output folder. That keeps the originals available for a later export at another size.",
+			},
+			{
+				heading: "Choosing the output size",
+				body: "The resize ratio controls the pixel dimensions. For example, a ratio of 0.5 turns a 4000 × 3000 image into a 2000 × 1500 copy. A separate quality setting controls JPEG compression.",
+			},
+		],
 		title: "Picture Compressor",
 		summary: "Resize pictures with a small Python utility.",
 		category: "desktop",
@@ -71,6 +131,16 @@ export const projectsData: ProjectItem[] = [
 	},
 	{
 		key: "coe528_bookstore",
+		sections: [
+			{
+				heading: "Two sides of the bookshop",
+				body: "The owner adds books and registers customer accounts. Customers browse the catalogue, buy a book, and see their balance update on the receipt. Each dollar spent earns ten points, and a hundred points can take one dollar off a purchase.",
+			},
+			{
+				heading: "How the screens fit together",
+				body: "Built in JavaFX for COE528, the app uses the State pattern for navigation. A shared context holds the store data while individual screen classes handle login, inventory, shopping, and checkout. Inventory and account changes last for the current session.",
+			},
+		],
 		title: "Bookstore System",
 		summary: "A Java bookstore system built for the COE528 course project.",
 		category: "desktop",

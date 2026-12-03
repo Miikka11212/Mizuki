@@ -1,0 +1,45 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { projectsConfig } from "@/config/projectsConfig";
+import { resolveProjectsData } from "@/utils/feature-data";
+import { url } from "@utils/url-utils";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+
+export function getStaticPaths() {
+    return projectsConfig.enable ? resolveProjectsData(projectsConfig).map(project => ({
+        params: { key: project.key }, props: { project },
+    })) : [];
+}
+
+const { project } = Astro.props;
+---
+<MainGridLayout title={project.title} description={project.summary} page="projects">
+    <article class="project-detail">
+        <a class="back" href={url("/projects/")}><span aria-hidden="true">←</span> {i18n(I18nKey.projects)}</a>
+        <h1>{project.title}</h1>
+        <p class="lead">{project.summary}</p>
+        <ul aria-label={i18n(I18nKey.projectTechnologies)}>
+            {project.technologies.map(tech => <li>{tech}</li>)}
+        </ul>
+        {project.cover && <img src={project.cover} alt={project.coverAlt ?? project.title} />}
+        {project.sections?.map(section => <section><h2>{section.heading}</h2><p>{section.body}</p></section>)}
+        <footer>
+            {project.repository && <a href={project.repository}>{i18n(I18nKey.projectSource)} · GitHub</a>}
+            {project.website && <a href={project.website}>{i18n(I18nKey.projectVisit)}</a>}
+        </footer>
+    </article>
+</MainGridLayout>
+<style>
+.project-detail { padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--shape-corner-l); background: var(--card-bg); color: var(--on-surface); }
+h1 { margin: 1.25rem 0 .65rem; font: var(--m3e-type-headline-large); }
+h2 { margin: 1.75rem 0 .5rem; font: var(--m3e-type-title-large); }
+p { max-width: 68ch; color: var(--on-surface-variant); line-height: 1.7; }
+.lead { font-size: 1.1rem; }
+ul, footer { display: flex; flex-wrap: wrap; gap: .5rem; }
+ul { margin: 1rem 0; list-style: none; padding: 0; }
+li { padding: .2rem .65rem; border-radius: var(--shape-corner-full); background: var(--surface-container-high); font: var(--m3e-type-label-medium); }
+img { display: block; width: auto; max-width: 100%; max-height: 32rem; border-radius: var(--shape-corner-m); margin: 1.5rem auto; }
+footer { margin-top: 2rem; border-top: 1px solid var(--outline-variant); padding-top: 1rem; }
+a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
+</style>

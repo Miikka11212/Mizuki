@@ -6,7 +6,7 @@
  * - 代表项目（featured）：高亮边框渐变 + Featured 徽章；
  * - 有封面：通栏 16/9 媒体区（aspect-ratio 锁高 + object-fit: cover），
  *   任何宽度下图片都不可能撑高卡片，手机端不再被拉伸；
- *   加载前显示主题色渐变占位；封面可点（website）时整图外链；
+ *   加载前显示主题色渐变占位；整张卡片链接至项目详情；
  * - 无封面：回退为精致图标瓷砖头（图标 + 标题/阶段并排），不保留空图槽；
  * - 阶段为 tonal pill：语义色经 inline --project-phase-color 注入
  *   （shipped → tertiary / building → primary / exploring → secondary，
@@ -19,6 +19,7 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import Icon from "@iconify/svelte";
+import { url } from "@utils/url-utils";
 import { reveal } from "@utils/motion";
 import type { ProjectItem, ProjectPhase } from "@/types/projectsConfig";
 
@@ -75,21 +76,9 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 	use:reveal={{ delay }}
 >
 	{#if showCover}
-		{#if project.website}
-			<a
-				class="project-card__cover"
-				href={project.website}
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label={`${project.title} · ${i18n(I18nKey.projectVisit)}`}
-			>
-				{@render coverImage()}
-			</a>
-		{:else}
-			<div class="project-card__cover">
-				{@render coverImage()}
-			</div>
-		{/if}
+		<div class="project-card__cover">
+			{@render coverImage()}
+		</div>
 	{/if}
 
 	<div class="project-card__body">
@@ -127,22 +116,11 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 			</ul>
 		{/if}
 
-		{#if project.website || project.repository}
-			<div class="project-card__actions">
-				{#if project.website}
-					<a href={project.website} target="_blank" rel="noopener noreferrer">
-						<Icon icon="material-symbols:open-in-new-rounded" aria-hidden="true" />
-						{i18n(I18nKey.projectVisit)}
-					</a>
-				{/if}
-				{#if project.repository}
-					<a class:repository-card-link={!project.website} aria-label={project.website ? undefined : project.title + " · " + i18n(I18nKey.projectSource)} href={project.repository} target="_blank" rel="noopener noreferrer">
-						<Icon icon="fa7-brands:github" aria-hidden="true" />
-						{i18n(I18nKey.projectSource)}
-					</a>
-				{/if}
-			</div>
-		{/if}
+		<div class="project-card__actions">
+			<a class="detail-link" href={url(`/projects/${encodeURIComponent(project.key)}/`)} aria-label={i18n(I18nKey.projectVisit) + " · " + project.title}>
+				{i18n(I18nKey.projectVisit)} <span aria-hidden="true">→</span>
+			</a>
+		</div>
 	</div>
 </article>
 
@@ -438,8 +416,8 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 			> :global(svg)
 				width: 1rem
 				height: 1rem
-// Extend the sole repository link across the card, including its title and summary.
-.project-card__actions a.repository-card-link
+// Extend the project detail link across the card, including its title and summary.
+.project-card__actions a.detail-link
 	&::after
 		content: ""
 		position: absolute
@@ -448,7 +426,7 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 	&:hover
 		transform: none
 
-.project-card:has(.repository-card-link:focus-visible)
+.project-card:has(.detail-link:focus-visible)
 	outline: 2px solid var(--primary)
 	outline-offset: 2px
 </style>

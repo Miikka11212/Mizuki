@@ -365,4 +365,7 @@ export const en: Translation = {
 	[Key.goToAboutPage]: "Go to About Page",
 	[Key.live2dMascot]: "Site mascot",
 	[Key.projectDetails]: "View details",
+	[Key.projectHighlights]: "At a glance",
+	[Key.projectPrevious]: "Previous project",
+	[Key.projectNext]: "Next project",
 };

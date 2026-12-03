@@ -353,4 +353,7 @@ export const zh_CN: Translation = {
 	[Key.goToAboutPage]: "前往关于页",
 	[Key.live2dMascot]: "站点吉祥物",
 	[Key.projectDetails]: "查看详情",
+	[Key.projectHighlights]: "速览",
+	[Key.projectPrevious]: "上一个项目",
+	[Key.projectNext]: "下一个项目",
 };

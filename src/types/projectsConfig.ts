@@ -30,6 +30,11 @@ export interface ProjectItem {
 		height: number;
 	}[];
 	sections?: { heading: string; body: string }[];
+	/**
+	 * 关键数字（可选）：详情页「速览」条依次展示；第一项同时显示在项目卡片上。
+	 * value 为醒目的短值（如 "98.38%"），label 说明它是什么。只填写有据可查的事实。
+	 */
+	highlights?: { value: string; label: string }[];
 	category: ProjectCategory["key"];
 	phase: ProjectPhase;
 	technologies: string[];

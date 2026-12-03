@@ -43,10 +43,21 @@ export const projectsData: ProjectItem[] = [
 		category: "other",
 		phase: "shipped",
 		technologies: ["Python", "PyTorch", "scikit-learn", "Computer Vision"],
+		highlights: [
+			{
+				value: "98.38%",
+				label: "Clean-sign accuracy of the clean-trained CNN",
+			},
+			{
+				value: "94.47%",
+				label: "Average accuracy on damaged signs after augmented training",
+			},
+			{ value: "12,630", label: "Test images across 43 sign classes" },
+		],
 		featured: true,
-		cover: "/images/projects/signlab.png",
-		coverWidth: 1440,
-		coverHeight: 1556,
+		cover: "/images/projects/signlab.webp",
+		coverWidth: 960,
+		coverHeight: 1037,
 		coverAlt:
 			"SignLab comparing three traffic-sign classifiers under Gaussian noise.",
 		repository: "https://github.com/Miikka11212/CPS843Projcet",
@@ -76,6 +87,14 @@ export const projectsData: ProjectItem[] = [
 		category: "other",
 		phase: "shipped",
 		technologies: ["VHDL", "FPGA", "Quartus II", "GHDL"],
+		highlights: [
+			{ value: "8-bit", label: "Operands captured in clocked input registers" },
+			{ value: "9", label: "Controller states" },
+			{
+				value: "65,536",
+				label: "Input pairs simulated for each of 8 operations",
+			},
+		],
 		repository: "https://github.com/Miikka11212/COE328-Lab06",
 	},
 	{
@@ -119,6 +138,15 @@ export const projectsData: ProjectItem[] = [
 		category: "desktop",
 		phase: "shipped",
 		technologies: ["Swift", "MetalKit", "Core Image", "ScreenCaptureKit"],
+		highlights: [
+			{
+				value: "3",
+				label:
+					"Effects driven by the lid angle: blur, perspective, colour dispersion",
+			},
+			{ value: "0° → 120°", label: "Opening range shown in the demo renders" },
+			{ value: "Live", label: "Desktop captured with ScreenCaptureKit" },
+		],
 		featured: true,
 		repository: "https://github.com/Miikka11212/Macbook-Duo",
 	},
@@ -144,6 +172,11 @@ export const projectsData: ProjectItem[] = [
 		category: "desktop",
 		phase: "shipped",
 		technologies: ["Swift", "macOS"],
+		highlights: [
+			{ value: "⌘ Space", label: "Opens the app grid" },
+			{ value: "4 fingers", label: "Pinch to open, spread to dismiss" },
+			{ value: "Folders", label: "Drag one icon onto another to group them" },
+		],
 		repository: "https://github.com/Miikka11212/Old-LaunchPad",
 	},
 	{
@@ -168,6 +201,10 @@ export const projectsData: ProjectItem[] = [
 		category: "other",
 		phase: "shipped",
 		technologies: ["Python"],
+		highlights: [
+			{ value: "240", label: "Cleaned English text pages" },
+			{ value: "1 : 1", label: "Each page linked to its scan in a manifest" },
+		],
 		repository: "https://github.com/Miikka11212/Translation-workflow",
 	},
 	{
@@ -193,6 +230,10 @@ export const projectsData: ProjectItem[] = [
 		category: "desktop",
 		phase: "shipped",
 		technologies: ["Python"],
+		highlights: [
+			{ value: "93.6%", label: "Smaller file in the sample JPEG" },
+			{ value: "17.23 → 1.10 MB", label: "Sample photo before and after" },
+		],
 		repository: "https://github.com/Miikka11212/picture-compressor",
 	},
 	{
@@ -229,6 +270,11 @@ export const projectsData: ProjectItem[] = [
 		category: "desktop",
 		phase: "shipped",
 		technologies: ["Java"],
+		highlights: [
+			{ value: "10 pts", label: "Earned for every dollar spent" },
+			{ value: "100 pts", label: "Redeem for $1 off a purchase" },
+			{ value: "State", label: "Design pattern behind the screen navigation" },
+		],
 		repository: "https://github.com/Miikka11212/COE528_BookStore",
 	},
 ];

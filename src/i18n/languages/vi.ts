@@ -367,4 +367,7 @@ export const vi: Translation = {
 	[Key.goToAboutPage]: "Đi đến trang giới thiệu",
 	[Key.live2dMascot]: "Linh vật trang web",
 	[Key.projectDetails]: "Xem chi tiết",
+	[Key.projectHighlights]: "Tổng quan nhanh",
+	[Key.projectPrevious]: "Dự án trước",
+	[Key.projectNext]: "Dự án tiếp theo",
 };

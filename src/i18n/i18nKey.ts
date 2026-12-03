@@ -354,6 +354,9 @@ enum I18nKey {
 	goToAboutPage = "goToAboutPage",
 	live2dMascot = "live2dMascot",
 	projectDetails = "projectDetails",
+	projectHighlights = "projectHighlights",
+	projectPrevious = "projectPrevious",
+	projectNext = "projectNext",
 }
 
 export default I18nKey;

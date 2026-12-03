@@ -364,4 +364,7 @@ export const ja: Translation = {
 	[Key.goToAboutPage]: "About ページへ",
 	[Key.live2dMascot]: "サイトマスコット",
 	[Key.projectDetails]: "詳細を見る",
+	[Key.projectHighlights]: "ひと目でわかる",
+	[Key.projectPrevious]: "前のプロジェクト",
+	[Key.projectNext]: "次のプロジェクト",
 };

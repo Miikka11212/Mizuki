@@ -20,35 +20,16 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import Icon from "@iconify/svelte";
 import { reveal } from "@utils/motion";
+import { PROJECT_PHASE_META } from "@utils/project-phase";
 import { url } from "@utils/url-utils";
-import type { ProjectItem, ProjectPhase } from "@/types/projectsConfig";
+import type { ProjectItem } from "@/types/projectsConfig";
 
 let { project, delay = 0 }: { project: ProjectItem; delay?: number } = $props();
 
 let coverFailed = $state(false);
 
-const phaseMeta: Record<
-	ProjectPhase,
-	{ key: I18nKey; icon: string; color: string }
-> = {
-	shipped: {
-		key: I18nKey.projectPhaseShipped,
-		icon: "material-symbols:check-circle-outline-rounded",
-		color: "var(--tertiary)",
-	},
-	building: {
-		key: I18nKey.projectPhaseBuilding,
-		icon: "material-symbols:construction-rounded",
-		color: "var(--primary)",
-	},
-	exploring: {
-		key: I18nKey.projectPhaseExploring,
-		icon: "material-symbols:explore-outline-rounded",
-		color: "var(--secondary)",
-	},
-};
-
-const phase = $derived(phaseMeta[project.phase]);
+const phase = $derived(PROJECT_PHASE_META[project.phase]);
+const keyHighlight = $derived(project.highlights?.[0]);
 const showCover = $derived(Boolean(project.cover) && !coverFailed);
 </script>
 
@@ -104,6 +85,13 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 		</div>
 
 		<p class="project-card__summary">{project.summary}</p>
+
+		{#if keyHighlight}
+			<p class="project-card__highlight">
+				<strong>{keyHighlight.value}</strong>
+				<span>{keyHighlight.label}</span>
+			</p>
+		{/if}
 
 		{#if project.technologies.length > 0}
 			<ul
@@ -241,7 +229,8 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 		padding: 1.125rem 1.25rem
 
 	&--without-cover &__header,
-	&--without-cover &__summary
+	&--without-cover &__summary,
+	&--without-cover &__highlight
 		grid-column: 1 / -1
 
 	&--without-cover &__summary
@@ -261,7 +250,8 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 			grid-template-columns: minmax(0, 1fr)
 
 		&--without-cover &__header,
-		&--without-cover &__summary
+		&--without-cover &__summary,
+		&--without-cover &__highlight
 			grid-column: 1
 
 		&--without-cover &__actions
@@ -360,6 +350,33 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 		color: var(--on-surface-variant)
 		font: var(--m3e-type-body-small)
 		line-height: 1.5
+
+	/* 关键数字：highlights 的第一项，主色数值 + 说明，左侧强调条 */
+	&__highlight
+		display: flex
+		align-items: baseline
+		gap: var(--m3e-space-2)
+		min-width: 0
+		margin: 0
+		padding: var(--m3e-space-1) 0 var(--m3e-space-1) var(--m3e-space-3)
+		border-left: 3px solid var(--primary)
+
+		strong
+			flex-shrink: 0
+			color: var(--primary)
+			font: var(--m3e-type-title-medium)
+			font-weight: 700
+			font-variant-numeric: tabular-nums
+
+		span
+			display: -webkit-box
+			min-width: 0
+			overflow: hidden
+			-webkit-line-clamp: 2
+			-webkit-box-orient: vertical
+			color: var(--on-surface-variant)
+			font: var(--m3e-type-label-medium)
+			line-height: 1.35
 
 	/* 技术栈徽标：微胶囊（micro-badges）风格 */
 	&__technologies

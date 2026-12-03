@@ -1,55 +1,146 @@
 ---
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import Icon from "@iconify/svelte";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { PROJECT_PHASE_META } from "@utils/project-phase";
 import { url } from "@utils/url-utils";
 import { projectsConfig } from "@/config/projectsConfig";
+import type { ProjectItem } from "@/types/projectsConfig";
 import { resolveProjectsData } from "@/utils/feature-data";
 
 export function getStaticPaths() {
 	if (!projectsConfig.enable) return [];
-	return resolveProjectsData(projectsConfig).map((project) => ({
+	const projects = resolveProjectsData(projectsConfig);
+	return projects.map((project, index) => ({
 		params: { key: project.key },
-		props: { project },
+		props: {
+			project,
+			previous: projects[index - 1],
+			next: projects[index + 1],
+		},
 	}));
 }
 
-const { project } = Astro.props;
+interface Props {
+	project: ProjectItem;
+	previous?: ProjectItem;
+	next?: ProjectItem;
+}
+
+const { project, previous, next } = Astro.props;
+const phase = PROJECT_PHASE_META[project.phase];
+const category = projectsConfig.categories.find(
+	(item) => item.key === project.category,
+)?.label;
+const detailUrl = (item: ProjectItem) =>
+	url(`/projects/${encodeURIComponent(item.key)}/`);
+const highlights = project.highlights ?? [];
 ---
 
 <MainGridLayout title={project.title} description={project.summary} page="projects">
 	<article class="project-detail">
 		<a class="back" href={url("/projects/")}>
-			<span aria-hidden="true">←</span>
+			<Icon icon="material-symbols:arrow-back-rounded" aria-hidden="true" />
 			{i18n(I18nKey.projects)}
 		</a>
-		<h1>{project.title}</h1>
-		<p class="lead">{project.summary}</p>
-		<ul aria-label={i18n(I18nKey.projectTechnologies)}>
-			{project.technologies.map((tech) => <li>{tech}</li>)}
-		</ul>
+
+		<header class="hero">
+			<div class="eyebrow">
+				<span class="phase" style={`--project-phase-color: ${phase.color};`}>
+					<Icon icon={phase.icon} aria-hidden="true" />
+					{i18n(phase.key)}
+				</span>
+				{category && <span class="meta">{category}</span>}
+				{project.year && <span class="meta">{project.year}</span>}
+				{project.featured && (
+					<span class="meta meta--featured">
+						<Icon icon="material-symbols:star-rounded" aria-hidden="true" />
+						{i18n(I18nKey.pinned)}
+					</span>
+				)}
+			</div>
+			<h1>{project.title}</h1>
+			<p class="lead">{project.summary}</p>
+			<ul class="tech" aria-label={i18n(I18nKey.projectTechnologies)}>
+				{project.technologies.map((tech) => <li>{tech}</li>)}
+			</ul>
+			{(project.repository || project.website) && (
+				<div class="actions">
+					{project.repository && (
+						<a
+							class="button button--filled"
+							href={project.repository}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<Icon icon="fa7-brands:github" aria-hidden="true" />
+							{i18n(I18nKey.projectSource)}
+						</a>
+					)}
+					{project.website && (
+						<a
+							class="button button--outlined"
+							href={project.website}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<Icon icon="material-symbols:open-in-new-rounded" aria-hidden="true" />
+							{i18n(I18nKey.projectVisit)}
+						</a>
+					)}
+				</div>
+			)}
+		</header>
+
+		{highlights.length > 0 && (
+			<section class="highlights" aria-labelledby="project-highlights-title">
+				<h2 id="project-highlights-title" class="sr-only">
+					{i18n(I18nKey.projectHighlights)}
+				</h2>
+				<ul>
+					{highlights.map((item) => (
+						<li>
+							<strong>{item.value}</strong>
+							<span>{item.label}</span>
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
+
 		{project.cover && (
-			<figure>
+			<figure class="cover">
 				<a href={project.cover} target="_blank" rel="noopener" data-no-swup>
 					<img
 						src={project.cover}
 						alt={project.coverAlt || project.title}
 						width={project.coverWidth}
 						height={project.coverHeight}
+						fetchpriority="high"
 						decoding="async"
 					/>
 				</a>
 				{project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}
 			</figure>
 		)}
-		{project.sections?.map((section) => (
-			<section>
-				<h2>{section.heading}</h2>
-				<p>{section.body}</p>
-			</section>
-		))}
+
+		{project.sections && project.sections.length > 0 && (
+			<div class="sections">
+				{project.sections.map((section, index) => (
+					<section class="section">
+						<span class="section__index" aria-hidden="true">
+							{String(index + 1).padStart(2, "0")}
+						</span>
+						<h2>{section.heading}</h2>
+						<p>{section.body}</p>
+					</section>
+				))}
+			</div>
+		)}
+
 		{project.additionalImages && (
-			<div class="additional-images">
+			<div class="gallery">
 				{project.additionalImages.map((image) => (
 					<figure>
 						<a href={url(image.src)} target="_blank" rel="noopener" data-no-swup>
@@ -67,79 +158,241 @@ const { project } = Astro.props;
 				))}
 			</div>
 		)}
-		{(project.repository || project.website) && (
-			<footer>
-				{project.repository && (
-					<a href={project.repository}>{i18n(I18nKey.projectSource)} · GitHub</a>
+
+		{(previous || next) && (
+			<nav class="pager" aria-label={i18n(I18nKey.projects)}>
+				{previous && (
+					<a class="pager__link pager__link--previous" href={detailUrl(previous)} rel="prev">
+						<span class="pager__direction">
+							<Icon icon="material-symbols:arrow-back-rounded" aria-hidden="true" />
+							{i18n(I18nKey.projectPrevious)}
+						</span>
+						<span class="pager__title">{previous.title}</span>
+					</a>
 				)}
-				{project.website && <a href={project.website}>{i18n(I18nKey.projectVisit)}</a>}
-			</footer>
+				{next && (
+					<a class="pager__link pager__link--next" href={detailUrl(next)} rel="next">
+						<span class="pager__direction">
+							{i18n(I18nKey.projectNext)}
+							<Icon icon="material-symbols:arrow-forward-rounded" aria-hidden="true" />
+						</span>
+						<span class="pager__title">{next.title}</span>
+					</a>
+				)}
+			</nav>
 		)}
 	</article>
 </MainGridLayout>
 
 <style>
 	.project-detail {
-		padding: clamp(1.25rem, 4vw, 3rem);
+		display: flex;
+		flex-direction: column;
+		gap: var(--m3e-space-8);
+		padding: clamp(1.25rem, 4vw, 2.75rem);
 		border-radius: var(--shape-corner-l);
 		background: var(--card-bg);
 		color: var(--on-surface);
 	}
 
-	h1 {
-		margin: 1.25rem 0 0.65rem;
-		font: var(--m3e-type-headline-large);
+	/* Back link: text button */
+	.back {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		gap: var(--m3e-space-1);
+		margin: calc(var(--m3e-space-2) * -1) 0 calc(var(--m3e-space-6) * -1);
+		padding: var(--m3e-space-2) var(--m3e-space-3) var(--m3e-space-2) var(--m3e-space-2);
+		border-radius: var(--shape-corner-full);
+		color: var(--primary);
+		font: var(--m3e-type-label-large);
+		text-decoration: none;
+		transition: background-color var(--m3e-duration-short) var(--m3e-easing-standard);
 	}
 
-	h2 {
-		margin: 1.75rem 0 0.5rem;
-		font: var(--m3e-type-title-large);
+	.back:hover {
+		background: color-mix(in oklab, var(--primary) 8%, transparent);
 	}
 
-	p {
-		max-width: 68ch;
+	.back :global(svg) {
+		width: 1.125rem;
+		height: 1.125rem;
+	}
+
+	/* Hero */
+	.hero {
+		display: flex;
+		flex-direction: column;
+		gap: var(--m3e-space-4);
+	}
+
+	.eyebrow {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--m3e-space-2);
+	}
+
+	.phase,
+	.meta {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--m3e-space-1);
+		padding: 0.1875rem 0.625rem;
+		border-radius: var(--shape-corner-full);
+		font: var(--m3e-type-label-medium);
+	}
+
+	.phase {
+		border: 1px solid color-mix(in oklab, var(--project-phase-color) 24%, transparent);
+		background: color-mix(in oklab, var(--project-phase-color) 12%, transparent);
+		color: var(--project-phase-color);
+		font-weight: 600;
+	}
+
+	.meta {
+		border: 1px solid var(--outline-variant);
 		color: var(--on-surface-variant);
-		line-height: 1.7;
+	}
+
+	.meta--featured {
+		border-color: color-mix(in oklab, var(--primary) 30%, var(--outline-variant));
+		color: var(--primary);
+	}
+
+	.phase :global(svg),
+	.meta :global(svg) {
+		width: 0.95rem;
+		height: 0.95rem;
+	}
+
+	h1 {
+		margin: 0;
+		font: var(--m3e-type-headline-large);
+		font-weight: 700;
+		letter-spacing: -0.01em;
 	}
 
 	.lead {
-		font-size: 1.1rem;
+		max-width: 62ch;
+		margin: 0;
+		color: var(--on-surface-variant);
+		font: var(--m3e-type-body-large);
+		line-height: 1.65;
 	}
 
-	ul,
-	footer {
+	.tech {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	ul {
-		margin: 1rem 0;
+		gap: var(--m3e-space-2);
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	li {
-		padding: 0.2rem 0.65rem;
+	.tech li {
+		padding: 0.25rem 0.75rem;
 		border-radius: var(--shape-corner-full);
 		background: var(--surface-container-high);
+		color: var(--on-surface);
 		font: var(--m3e-type-label-medium);
 	}
 
-	a {
-		color: var(--primary);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--m3e-space-3);
+		margin-top: var(--m3e-space-1);
 	}
 
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--m3e-space-2);
+		min-height: 2.5rem;
+		padding: 0 var(--m3e-space-5) 0 var(--m3e-space-4);
+		border-radius: var(--shape-corner-full);
+		font: var(--m3e-type-label-large);
+		font-weight: 600;
+		text-decoration: none;
+		transition:
+			background-color var(--m3e-duration-short) var(--m3e-easing-standard),
+			box-shadow var(--m3e-duration-short) var(--m3e-easing-standard);
+	}
+
+	.button :global(svg) {
+		width: 1.125rem;
+		height: 1.125rem;
+	}
+
+	.button--filled {
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+
+	.button--filled:hover {
+		background: color-mix(in oklab, var(--on-primary) 8%, var(--primary));
+		box-shadow: var(--m3e-elevation-1);
+	}
+
+	.button--outlined {
+		border: 1px solid var(--outline);
+		color: var(--primary);
+	}
+
+	.button--outlined:hover {
+		background: color-mix(in oklab, var(--primary) 8%, transparent);
+	}
+
+	/* Key numbers: one tonal band, items divided by hairlines */
+	.highlights ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+		margin: 0;
+		padding: var(--m3e-space-2) 0;
+		border-radius: var(--shape-corner-l);
+		background: var(--surface-container-high);
+		list-style: none;
+	}
+
+	.highlights li {
+		display: flex;
+		flex-direction: column;
+		gap: var(--m3e-space-1);
+		min-width: 0;
+		padding: var(--m3e-space-3) var(--m3e-space-5);
+		border-left: 1px solid var(--outline-variant);
+	}
+
+	.highlights li:first-child {
+		border-left: 0;
+	}
+
+	.highlights strong {
+		color: var(--primary);
+		font: var(--m3e-type-headline-small);
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+	}
+
+	.highlights span {
+		color: var(--on-surface-variant);
+		font: var(--m3e-type-body-small);
+		line-height: 1.45;
+	}
+
+	/* Images */
 	figure {
-		margin: 1.5rem 0;
+		margin: 0;
 		min-width: 0;
 	}
 
 	figure a {
 		display: block;
-		border-radius: var(--shape-corner-m);
+		overflow: hidden;
+		border-radius: var(--shape-corner-l);
+		background: var(--surface-container-high);
 	}
 
 	/* width/height attributes reserve the aspect ratio; max-height keeps tall covers in view. */
@@ -148,31 +401,139 @@ const { project } = Astro.props;
 		width: auto;
 		height: auto;
 		max-width: 100%;
-		max-height: 30rem;
+		max-height: 32rem;
 		margin: 0 auto;
-		border-radius: var(--shape-corner-m);
+		transition: transform var(--m3e-duration-long) var(--m3e-easing-emphasized-decelerate);
+	}
+
+	figure a:hover img {
+		transform: scale(1.015);
 	}
 
 	figcaption {
-		margin-top: 0.55rem;
-		font: var(--m3e-type-body-small);
+		max-width: 68ch;
+		margin: var(--m3e-space-2) auto 0;
 		color: var(--on-surface-variant);
+		font: var(--m3e-type-body-small);
+		line-height: 1.5;
+		text-align: center;
 	}
 
-	.additional-images {
+	/* Sections: numbered, two columns on wide content areas */
+	.sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+		gap: var(--m3e-space-6) var(--m3e-space-8);
+	}
+
+	.section {
+		display: flex;
+		flex-direction: column;
+		gap: var(--m3e-space-2);
+		padding-top: var(--m3e-space-4);
+		border-top: 1px solid var(--outline-variant);
+	}
+
+	.section__index {
+		color: var(--primary);
+		font: var(--m3e-type-label-large);
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.08em;
+	}
+
+	.section h2 {
+		margin: 0;
+		font: var(--m3e-type-title-large);
+		font-weight: 600;
+	}
+
+	.section p {
+		margin: 0;
+		color: var(--on-surface-variant);
+		font: var(--m3e-type-body-medium);
+		line-height: 1.7;
+	}
+
+	.gallery {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-		gap: 1.25rem;
-		margin-top: 1.5rem;
+		gap: var(--m3e-space-5);
 	}
 
-	.additional-images figure {
-		margin: 0;
+	.gallery img {
+		max-height: 22rem;
 	}
 
-	footer {
-		margin-top: 2rem;
-		padding-top: 1rem;
+	/* Previous / next project */
+	.pager {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--m3e-space-3);
+		padding-top: var(--m3e-space-6);
 		border-top: 1px solid var(--outline-variant);
+	}
+
+	.pager__link {
+		display: flex;
+		flex-direction: column;
+		gap: var(--m3e-space-1);
+		min-width: 0;
+		padding: var(--m3e-space-3) var(--m3e-space-4);
+		border: 1px solid var(--outline-variant);
+		border-radius: var(--shape-corner-m);
+		color: var(--on-surface);
+		text-decoration: none;
+		transition:
+			background-color var(--m3e-duration-short) var(--m3e-easing-standard),
+			border-color var(--m3e-duration-short) var(--m3e-easing-standard);
+	}
+
+	.pager__link:hover {
+		border-color: var(--outline);
+		background: color-mix(in oklab, var(--primary) 6%, transparent);
+	}
+
+	.pager__link--next {
+		grid-column: 2;
+		align-items: flex-end;
+		text-align: right;
+	}
+
+	.pager__direction {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--m3e-space-1);
+		color: var(--on-surface-variant);
+		font: var(--m3e-type-label-medium);
+	}
+
+	.pager__direction :global(svg) {
+		width: 1rem;
+		height: 1rem;
+	}
+
+	.pager__title {
+		max-width: 100%;
+		overflow: hidden;
+		color: var(--primary);
+		font: var(--m3e-type-title-medium);
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	@media (max-width: 40rem) {
+		.highlights li {
+			border-left: 0;
+		}
+
+		.pager {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.pager__link--next {
+			grid-column: 1;
+		}
 	}
 </style>

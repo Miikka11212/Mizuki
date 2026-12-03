@@ -368,4 +368,7 @@ export const tr: Translation = {
 	[Key.goToAboutPage]: "Hakkında sayfasına git",
 	[Key.live2dMascot]: "Site maskotu",
 	[Key.projectDetails]: "Ayrıntıları görüntüle",
+	[Key.projectHighlights]: "Bir bakışta",
+	[Key.projectPrevious]: "Önceki proje",
+	[Key.projectNext]: "Sonraki proje",
 };

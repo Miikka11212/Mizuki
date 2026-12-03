@@ -352,4 +352,7 @@ export const th: Translation = {
 	[Key.goToAboutPage]: "ไปยังหน้าเกี่ยวกับ",
 	[Key.live2dMascot]: "มาสคอตของเว็บไซต์",
 	[Key.projectDetails]: "ดูรายละเอียด",
+	[Key.projectHighlights]: "ภาพรวม",
+	[Key.projectPrevious]: "โปรเจกต์ก่อนหน้า",
+	[Key.projectNext]: "โปรเจกต์ถัดไป",
 };

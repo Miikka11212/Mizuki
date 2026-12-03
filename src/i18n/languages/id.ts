@@ -370,4 +370,7 @@ export const id: Translation = {
 	[Key.goToAboutPage]: "Buka halaman Tentang",
 	[Key.live2dMascot]: "Maskot situs",
 	[Key.projectDetails]: "Lihat detail",
+	[Key.projectHighlights]: "Sekilas",
+	[Key.projectPrevious]: "Proyek sebelumnya",
+	[Key.projectNext]: "Proyek berikutnya",
 };

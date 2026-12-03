@@ -364,4 +364,7 @@ export const ko: Translation = {
 	[Key.goToAboutPage]: "소개 페이지로 이동",
 	[Key.live2dMascot]: "사이트 마스코트",
 	[Key.projectDetails]: "자세히 보기",
+	[Key.projectHighlights]: "한눈에 보기",
+	[Key.projectPrevious]: "이전 프로젝트",
+	[Key.projectNext]: "다음 프로젝트",
 };

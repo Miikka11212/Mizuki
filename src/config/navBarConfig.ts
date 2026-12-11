@@ -142,6 +142,7 @@ const defaultNavBarConfig: NavBarConfig = {
 		LinkPresets.Home,
 		LinkPresets.Archive,
 		LinkPresets.Projects,
+		LinkPresets.Moments,
 		LinkPresets.Albums,
 
 		{
